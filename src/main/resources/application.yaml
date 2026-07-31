@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: taskmaster
+  datasource:
+    url: jdbc:mysql://localhost:3306/at_taskmaster?useSSL=false&serverTimezone=UTC
+    username: root
+    password: 1234
+  jpa:
+      hibernate:
+          ddl-auto: update
+      show-sql: true
+
+server:
+  port: 8080
+
+jwt:
+  secret: ${JWT_SECRET:VjZYZDYJBTFy4As1NTuclIzuOCi5EYKaujPLyg5gZeV}
+  expiration: 86400000 # 1 Day in milliseconds
