@@ -42,4 +42,19 @@ public class TaskController {
     public ResponseEntity<TaskResponseDto> markTaskCompleted(@PathVariable Long id) {
         return ResponseEntity.ok(taskService.markTaskCompleted(id));
     }
+
+    @GetMapping("/filter")
+    public ResponseEntity<List<TaskResponseDto>> filterTasks(@RequestParam String status) {
+        return ResponseEntity.ok(taskService.filterTasksByStatus(status));
+    }
+
+    @GetMapping("/search")
+    public ResponseEntity<List<TaskResponseDto>> searchTasks(@RequestParam String keyword) {
+        return ResponseEntity.ok(taskService.searchTasks(keyword));
+    }
+
+    @PatchMapping("/{id}/assign")
+    public ResponseEntity<TaskResponseDto> assignTask(@PathVariable Long id, @RequestParam String assigneeEmail) {
+        return ResponseEntity.ok(taskService.assignTask(id, assigneeEmail));
+    }
 }
